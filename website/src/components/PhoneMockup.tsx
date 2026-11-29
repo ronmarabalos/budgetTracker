@@ -17,11 +17,13 @@ import {
   User,
   Wallet,
 } from './icons';
+import { useId } from 'react';
+
 import { SpendifyMark, SpendifyWordmark } from './Brand';
 
 /*
  * Recreations of real Spendify screens (sample data), built from the app's own
- * layout code and design tokens so they follow the site's light/dark theme.
+ * layout code and design tokens so they follow the site's theme (or the one a wrapper's `app-theme-*` class sets).
  * Each screen is drawn at the app's real size (a 390-wide phone, the same px
  * values as the app's components) and scaled down into the frame.
  */
@@ -71,8 +73,22 @@ function Logo({ height, onDark, wordmark = true }: { height: number; onDark?: bo
   );
 }
 
-/** Translucent-white control on the hero (the app's `heroChip`). */
-const heroChip = 'border border-white/25 bg-white/15 text-white';
+/** Logo on the hero: the cream variant on a dark hero, the full-colour one on a light hero (Graphite light). */
+function HeroLogo({ height }: { height: number }) {
+  return (
+    <>
+      <span style={{ display: 'var(--hero-logo-on-dark)' }}>
+        <Logo height={height} onDark />
+      </span>
+      <span style={{ display: 'var(--hero-logo-on-light)' }}>
+        <Logo height={height} />
+      </span>
+    </>
+  );
+}
+
+/** Translucent control on the hero, tinted with the hero's text colour (the app's `heroChip`). */
+const heroChip = 'border border-on-hero/25 bg-on-hero/15 text-on-hero';
 
 /** HeroPanel scenery: hills, leaf sprigs (tinted primary-fixed) and sparkles. */
 function Scenery() {
@@ -82,22 +98,26 @@ function Scenery() {
       style={{ ...style, maskImage: `url(${src})`, WebkitMaskImage: `url(${src})`, maskSize: '100% 100%', WebkitMaskSize: '100% 100%' }}
     />
   );
+  // Hidden on themes without scenery (Midnight, Graphite).
   return (
-    <>
+    <div className="absolute inset-0" style={{ display: 'var(--scenery)' }}>
       <img src="/scenery/hero-hill-back.png" alt="" className="absolute inset-x-0 bottom-0 h-[110px] w-full" />
       {tinted('/scenery/hero-hill-front.png', { left: 0, right: 0, height: 110 })}
       {tinted('/scenery/hero-sprigs-left.png', { left: 0, width: 120, height: 110 })}
       {tinted('/scenery/hero-sprig-right.png', { right: 0, width: 120, height: 110 })}
       <img src="/scenery/hero-sparkles.png" alt="" className="absolute right-[18px] top-10 h-[140px] w-[120px]" />
-    </>
+    </div>
   );
 }
 
-/** TabScreen hero: gradient with a soft highlight and scenery, square bottom (the sheet curves over it). */
+/** TabScreen hero: the theme's hero with its sheen and scenery (where it has them), square bottom (the sheet curves over it). */
 function Hero({ children }: { children: React.ReactNode }) {
   return (
     <div className="hero-gradient relative shrink-0 overflow-hidden px-5 pb-14" style={{ paddingTop: TOP }}>
-      <div className="absolute -right-[120px] -top-20 h-[360px] w-[360px] rounded-full bg-[radial-gradient(circle_180px_at_50%_50%,rgb(255_255_255/0.18),transparent)]" />
+      <div
+        className="absolute -right-[120px] -top-20 h-[360px] w-[360px] rounded-full bg-[radial-gradient(circle_180px_at_50%_50%,rgb(255_255_255/0.18),transparent)]"
+        style={{ display: 'var(--hero-sheen)' }}
+      />
       <Scenery />
       <div className="relative">{children}</div>
     </div>
@@ -181,6 +201,8 @@ function Donut({ total }: { total: string }) {
 // ── Home ───────────────────────────────────────────────────────────────────
 
 export function HomeScreenMock() {
+  // Several copies render on the page (each may wear a different theme), so the wave gradient needs its own id.
+  const waveId = useId();
   const flows = [
     { label: 'Income', value: '₱ 26,000.00', trend: '+8.4% vs last month', color: 'var(--success)', tint: 'tint-income', icon: TrendUp },
     { label: 'Spent', value: '₱ 9,580.00', trend: '-3.1% vs last month', color: 'var(--secondary)', tint: 'tint-expense', icon: TrendDown },
@@ -189,10 +211,10 @@ export function HomeScreenMock() {
     <div className="relative flex h-full flex-col">
       <Hero>
         <div className="flex h-14 items-center justify-between">
-          <Logo height={28} onDark />
+          <HeroLogo height={28} />
           <span className={`rounded-full px-3 py-1.5 text-[12px] font-medium ${heroChip}`}>Nov 20</span>
         </div>
-        <p className="mt-3 text-[22px] font-bold leading-7 tracking-tight text-white">Good afternoon, Ron 👋</p>
+        <p className="mt-3 text-[22px] font-bold leading-7 tracking-tight text-on-hero">Good afternoon, Ron 👋</p>
         {/* OllieCard */}
         <div className="relative mt-3 flex items-end">
           <div className={`absolute inset-x-0 bottom-0 h-3/5 rounded-[24px] ${heroChip}`} />
@@ -215,12 +237,12 @@ export function HomeScreenMock() {
           <div className="absolute -right-[60px] -top-[60px] h-[220px] w-[220px] rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--primary)_16%,transparent),transparent_70%)]" />
           <svg viewBox="0 0 360 80" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-16 w-full opacity-75">
             <defs>
-              <linearGradient id="mock-wave" x1="0" y1="0" x2="0" y2="1">
+              <linearGradient id={waveId} x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stopColor="var(--primary)" stopOpacity="0.28" />
                 <stop offset="1" stopColor="var(--primary)" stopOpacity="0" />
               </linearGradient>
             </defs>
-            <path d="M0 64 C40 60 70 68 110 52 C150 36 185 48 230 30 C275 12 315 28 360 8 L360 80 L0 80 Z" fill="url(#mock-wave)" />
+            <path d="M0 64 C40 60 70 68 110 52 C150 36 185 48 230 30 C275 12 315 28 360 8 L360 80 L0 80 Z" fill={`url(#${waveId})`} />
           </svg>
           <div className="relative flex items-center justify-between">
             <span className="flex items-center gap-2">

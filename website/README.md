@@ -2,7 +2,7 @@
 
 Marketing site for the Spendify mobile app (`../mobile`), with iOS and Android download links and the privacy policy the app stores require.
 
-It's a static site built with Vite, React and Tailwind CSS 4: no server, no cookies, no analytics. It uses the app's own brand palette in light and dark themes.
+It's a static site built with Vite, React and Tailwind CSS 4: no server, no cookies, no analytics. It wears the app's default theme, Graphite, in light and dark, and its "Make it yours" section lets visitors switch a phone mockup between all five app themes.
 
 ## Develop
 
@@ -12,6 +12,16 @@ npm run dev        # http://localhost:5173
 npm run build      # typecheck + production build → dist/
 npm run preview    # serve dist/ locally
 ```
+
+## Colours come from the app
+
+`src/app-themes.css` is generated from the app's palettes (`../mobile/src/theme/palette.js`) — don't edit it by hand. After a palette or surface-style change in the app, run:
+
+```bash
+node scripts/gen-app-themes.mjs
+```
+
+and commit the result (Vercel builds without the `mobile` submodule, so the file must be in the repo). The script also mirrors a few surface-style values from the app's `ThemeProvider.tsx`; keep them in step.
 
 The build also pre-renders every page to static HTML (`scripts/prerender.mjs`), and the browser then hydrates it. Crawlers that don't run JavaScript, such as Google's OAuth brand verification and link previews, need this to see the content and the privacy/terms links, so keep it in the build.
 

@@ -6,6 +6,7 @@ import { PageBackdrop } from '../components/PageBackdrop';
 import { Nav } from '../components/Nav';
 import { Features, SmartFeatures } from '../components/Features';
 import { Faq, Hero, HowItWorks, Privacy, Showcase } from '../components/Sections';
+import { ThemeShowcase } from '../components/ThemeShowcase';
 import { detectPlatform, type Platform } from '../config';
 
 export function LandingPage() {
@@ -24,6 +25,7 @@ export function LandingPage() {
         <Features />
         <SmartFeatures />
         <Showcase />
+        <ThemeShowcase />
         <Privacy />
         <HowItWorks />
         <Faq />

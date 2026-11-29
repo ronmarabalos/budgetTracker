@@ -68,7 +68,7 @@ Whether you're tracking daily expenses on the go with the native mobile app or a
 - **Smart Allocation:** Set automated monthly allocations from designated funding accounts.
 
 ### 🎨 Premium UI & Theming
-- **Dual Theming:** Built-in Light and Dark modes with smooth transitions.
+- **Five Themes:** Graphite (default), Forest, Ocean, Midnight and Clay, each in light and dark, picked on Profile → Appearance. Every theme is contrast-tested for readable text.
 - **Modern Design:** Glassmorphism, fluid micro-interactions, responsive bottom navigation, and clean typography.
 - **Device Frame Preview:** Interactive mobile mockup switcher on the desktop web app.
 
@@ -112,7 +112,7 @@ budgettracker/
 │   │   ├── features/          # Domain-driven screens & logic (home, transactions, goals, account)
 │   │   ├── components/        # Design system UI primitives & layout chrome
 │   │   ├── store/             # Zustand state stores (persisted to AsyncStorage & SQLite)
-│   │   ├── theme/             # Light & Dark color tokens & NativeWind config
+│   │   ├── theme/             # Five themes × light/dark colour tokens, ThemeProvider & NativeWind config
 │   │   └── lib/               # Utility functions (CSV builder, formatting, dates)
 │   ├── docs/
 │   │   ├── ARCHITECTURE.md    # In-depth mobile architecture & guidelines
@@ -261,7 +261,7 @@ APP_URL="http://localhost:3000"
 - **File-based Navigation:** Powered by Expo Router with typed routes (`src/app/`).
 - **Dynamic Bottom Sheets & Modals:** Native-feel presentation with swipe-to-dismiss and keyboard avoidance.
 - **CSV Sharing:** One-tap export that compiles your records and summons the native system share sheet.
-- **Theme Engine:** CSS-variable powered theming with instantaneous light/dark toggle.
+- **Theme Engine:** CSS-variable powered theming: five themes, each light/dark, switched instantly; the website generates its colours from the same palette file.
 - **For architecture specifics, review [`mobile/docs/ARCHITECTURE.md`](mobile/docs/ARCHITECTURE.md).**
 
 ---

@@ -44,7 +44,7 @@ function Tile({ icon: Icon, title, body, visual, className = '', brand }: TilePr
     <article
       className={`bento-tile group relative flex flex-col overflow-hidden rounded-[28px] border transition duration-300 hover:-translate-y-1 ${
         brand
-          ? 'hero-gradient border-transparent'
+          ? 'brand-surface border-transparent'
           : 'glass-card hover:border-primary/30'
       } ${className}`}>
       <div className="relative flex min-h-44 flex-1 items-center justify-center px-6 pt-6" aria-hidden="true">
@@ -230,7 +230,7 @@ function ReportsGlimpse() {
 
 function WalletsGlimpse() {
   const cards = [
-    { name: 'Bank', amount: '₱34,620', cls: 'hero-gradient' },
+    { name: 'Bank', amount: '₱34,620', cls: 'brand-surface' },
     { name: 'GCash', amount: '₱8,450', cls: 'bg-primary text-on-primary' },
     { name: 'Cash', amount: '₱3,200', cls: 'bg-surface-container-highest text-on-surface' },
   ];
@@ -303,7 +303,7 @@ function EverydayGlimpse() {
   return (
     <div className="w-full max-w-60 space-y-2.5">
       <div className="glass-raised rounded-2xl px-4 py-2.5 text-sm text-on-surface-variant">Search transactions…</div>
-      <div className="hero-gradient flex items-center justify-between rounded-2xl px-4 py-3 text-white">
+      <div className="brand-surface flex items-center justify-between rounded-2xl px-4 py-3">
         <span className="text-xs font-semibold opacity-80">Total balance</span>
         <span className="text-lg font-bold tracking-widest">₱ ••••••</span>
       </div>
@@ -525,7 +525,7 @@ export function Features() {
           <Tile
             icon={ThemeSystem}
             title="Made for everyday use"
-            body="Search and filter your history, hide your balances with one tap, and pick a light, dark or system theme."
+            body="Search and filter your history, hide your balances with one tap, and dress the app in one of five themes, each in light and dark."
             visual={<EverydayGlimpse />}
           />
         </div>
