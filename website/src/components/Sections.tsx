@@ -17,7 +17,7 @@ import { HomeScreenMock, Phone, ReportsScreenMock, UnlockScreenMock } from './Ph
 import { DownloadCount } from './DownloadCount';
 import { ApkButton, StoreButtons } from './StoreButtons';
 
-function SectionHeading({ eyebrow, title, intro, id }: { eyebrow: string; title: string; intro?: string; id?: string }) {
+export function SectionHeading({ eyebrow, title, intro, id }: { eyebrow: string; title: string; intro?: string; id?: string }) {
   return (
     <div className="mx-auto max-w-2xl text-center">
       <p className="text-sm font-semibold uppercase tracking-widest text-primary">{eyebrow}</p>
@@ -209,6 +209,7 @@ const FAQS = [
   { q: 'What happens if I lose or change my phone?', a: 'With Cloud Sync, just sign in with the same Google account on your new phone and your data comes back. Without it, create a backup from Account → Data & Backup and restore it on the new phone.' },
   { q: 'Do I have to set a PIN?', a: 'No, the MPIN is optional. Skip it and Spendify opens straight to your money, with no lock. You can add or turn off an MPIN anytime in Account → Security. Face ID and fingerprint unlock need an MPIN.' },
   { q: 'I forgot my PIN. Can I get back in?', a: 'Yes. Local accounts confirm with their password; Google accounts sign in again with the same Google account. Then you choose a new PIN.' },
+  { q: 'Can I change how the app looks?', a: 'Yes. Spendify has five themes (Graphite, Forest, Ocean, Midnight and Clay), each in light and dark. Graphite is the default; pick another in Profile → Appearance, and choose Auto to follow your phone’s light or dark setting.' },
   { q: 'Which phones are supported?', a: 'Android phones, as a direct download today. Google Play and iPhone releases are on the way.' },
   { q: 'Which currencies are supported?', a: 'Spendify tracks money in Philippine pesos (₱).' },
 ];
